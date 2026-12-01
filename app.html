@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriHorizon</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#1a1a1a;color:#fff;padding:16px;max-width:600px;margin:auto}
+h1{font-size:26px;margin-bottom:4px}
+h2{margin-top:28px}
+.date{color:#999}
+.card{background:#262626;border:1px solid #3a3a3a;border-radius:12px;padding:14px;margin:10px 0}
+.t{font-size:26px;font-weight:bold;color:#4caf50}
+.small{color:#aaa;font-size:14px}
+.tag{background:#1f4d2b;color:#4caf50;border-radius:10px;padding:2px 8px;font-size:12px}
+.filtres button{background:#262626;color:#fff;border:1px solid #4caf50;border-radius:20px;padding:8px 14px;margin:4px 4px 4px 0}
+.filtres button.actif{background:#4caf50;color:#000}
+</style>
+</head>
+<body>
+<h1>Bienvenue sur AgriHorizon</h1>
+<div class="date">Conseil et solution agricole</div>
+
+<h2>Météo du jour</h2>
+<div class="card"><b>Thiès</b><div class="t">30°C</div><div class="small">Journée sèche et ensoleillée</div></div>
+<div class="card"><b>Kaolack</b><div class="t">32°C</div><div class="small">Chaleur forte, pensez à l’eau du bétail</div></div>
+<div class="card"><b>Saint-Louis</b><div class="t">27°C</div><div class="small">Temps doux et humide</div></div>
+<div class="card"><b>Ziguinchor</b><div class="t">29°C</div><div class="small">Passages nuageux, averses légères</div></div>
+
+<h2>Actualités</h2>
+<div class="card"><b>Hausse des prix du mil en fin d’année</b> <span class="tag">Prix</span><div class="small">Agence de presse · Thiès</div></div>
+<div class="card"><b>Campagne de vaccination du bétail</b> <span class="tag">Élevage</span><div class="small">Ministère de l’Élevage · Sénégal</div></div>
+
+<h2>Conseils</h2>
+<div class="filtres" id="filtres"></div>
+<div id="liste"></div>
+
+<script>
+var conseils=[
+{t:"Semis",c:"Choisissez des semences adaptées à votre zone et à la saison."},
+{t:"Semis",c:"Semez après les premières pluies utiles, pas avant."},
+{t:"Arrosage",c:"Arrosez tôt le matin ou en fin de journée pour limiter l’évaporation."},
+{t:"Arrosage",c:"Arrosez au pied des plantes plutôt que sur les feuilles."},
+{t:"Élevage",c:"Donnez de l’eau propre et fraîche au bétail chaque jour."},
+{t:"Élevage",c:"Respectez le calendrier de vaccination de vos animaux."},
+{t:"Saison sèche",c:"Paillez le sol pour garder l’humidité."},
+{t:"Saison sèche",c:"Stockez du fourrage avant la saison sèche."}
+];
+var themes=["Tous","Semis","Arrosage","Élevage","Saison sèche"];
+function afficher(th){
+ var f=document.getElementById("filtres");f.innerHTML="";
+ themes.forEach(function(x){
+  var b=document.createElement("button");b.textContent=x;
+  if(x===th)b.className="actif";
+  b.onclick=function(){afficher(x)};f.appendChild(b);
+ });
+ var l=document.getElementById("liste");l.innerHTML="";
+ conseils.forEach(function(k){
+  if(th==="Tous"||k.t===th){
+   l.innerHTML+='<div class="card"><span class="tag">'+k.t+'</span><div style="margin-top:8px">'+k.c+'</div></div>';
+  }
+ });
+}
+afficher("Tous");
+</script>
+</body>
+                                                             </html>
