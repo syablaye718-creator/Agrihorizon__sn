@@ -1,0 +1,74 @@
+
+<div class="card">
+<h3>Partager une expérience</h3>
+<textarea id="message" placeholder="Écris ton message agricole..."></textarea>
+<button class="btn" onclick="publier()">Publier</button>
+<div id="messages"></div>
+</div>
+</section>
+
+<section id="profil" class="page">
+<h2>👤 Mon profil</h2>
+<div class="card">
+<div class="emoji">👨‍🌾</div>
+<h3>Bienvenue sur AgriHorizon</h3>
+<input id="nom" placeholder="Votre nom">
+<select id="activite">
+<option>Agriculteur</option>
+<option>Éleveur</option>
+<option>Étudiant</option>
+<option>Entrepreneur agricole</option>
+</select>
+<button class="btn" onclick="saveProfile()">Enregistrer mon profil</button>
+<p id="resultat"></p>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button class="active" onclick="go('accueil',this)"><span>🏠</span>Accueil</button>
+<button onclick="go('cultures',this)"><span>🌾</span>Cultures</button>
+<button onclick="go('elevage',this)"><span>🐄</span>Élevage</button>
+<button onclick="go('meteo',this)"><span>🌦️</span>Météo</button>
+<button onclick="go('marche',this)"><span>🛒</span>Marché</button>
+<button onclick="go('formation',this)"><span>📚</span>Formation</button>
+<button onclick="go('communaute',this)"><span>🤝</span>Communauté</button>
+<button onclick="go('profil',this)"><span>👤</span>Profil</button>
+</nav>
+
+<script>
+function go(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function search(input,id){
+let q=input.value.toLowerCase();
+document.querySelectorAll('#'+id+' .card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function saveProfile(){
+let nom=document.getElementById('nom').value;
+let activite=document.getElementById('activite').value;
+if(!nom){alert('Entre ton nom');return;}
+localStorage.setItem('agriNom',nom);
+localStorage.setItem('agriActivite',activite);
+document.getElementById('resultat').innerText='Bienvenue '+nom+' ! Profil enregistré.';
+}
+function publier(){
+let m=document.getElementById('message');
+if(!m.value.trim())return;
+let div=document.createElement('div');
+div.className='card';
+div.textContent=m.value;
+document.getElementById('messages').prepend(div);
+m.value='';
+}
+</script>
+</body>
+  </html>
+  
