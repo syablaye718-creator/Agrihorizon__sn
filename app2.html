@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriHorizon</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#1a1a1a;color:#fff}
+.page{display:none;padding:16px 16px 90px;max-width:600px;margin:auto}
+.page.actif{display:block}
+h1{font-size:26px;margin-bottom:4px}
+h2{margin-top:26px}
+.date{color:#999}
+.card{background:#262626;border:1px solid #3a3a3a;border-radius:12px;padding:14px;margin:10px 0}
+.t{font-size:26px;font-weight:bold;color:#4caf50}
+.small{color:#aaa;font-size:14px}
+.tag{background:#1f4d2b;color:#4caf50;border-radius:10px;padding:2px 8px;font-size:12px}
+.filtres button{background:#262626;color:#fff;border:1px solid #4caf50;border-radius:20px;padding:8px 14px;margin:4px 4px 4px 0}
+.filtres button.actif{background:#4caf50;color:#000}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex;justify-content:space-around;padding:8px 0}
+nav button{background:none;border:none;color:#aaa;font-size:12px;padding:6px 4px;flex:1}
+nav button.actif{color:#4caf50;font-weight:bold}
+nav span{display:block;font-size:20px}
+</style>
+</head>
+<body>
+
+<div class="page actif" id="accueil">
+<h1>Bienvenue sur AgriHorizon</h1>
+<div class="date">Conseil et solution agricole</div>
+<h2>Météo du jour</h2>
+<div class="card"><b>Thiès</b><div class="t">30°C</div><div class="small">Journée sèche et ensoleillée</div></div>
+<div class="card"><b>Kaolack</b><div class="t">32°C</div><div class="small">Chaleur forte, pensez à l’eau du bétail</div></div>
+<div class="card"><b>Saint-Louis</b><div class="t">27°C</div><div class="small">Temps doux et humide</div></div>
+<div class="card"><b>Ziguinchor</b><div class="t">29°C</div><div class="small">Passages nuageux, averses légères</div></div>
+<h2>Actualités</h2>
+<div class="card"><b>Hausse des prix du mil en fin d’année</b> <span class="tag">Prix</span><div class="small">Agence de presse · Thiès</div></div>
+<div class="card"><b>Campagne de vaccination du bétail</b> <span class="tag">Élevage</span><div class="small">Ministère de l’Élevage · Sénégal</div></div>
+</div>
+
+<div class="page" id="agriculture">
+<h1>Agriculture</h1>
+<div class="date">Calendrier de semis et cultures</div>
+<div class="card"><b>Mil, maïs, arachide</b><div class="small">Semez en début d’hivernage, après les premières pluies utiles.</div></div>
+<div class="card"><b>Oignon, tomate, chou, piment</b><div class="small">Cultures maraîchères de saison sèche : arrosage régulier indispensable.</div></div>
+<div class="card"><b>Fertilisation</b><div class="small">Apportez du fumier ou du compost avant le semis pour enrichir le sol.</div></div>
+<div class="card"><b>Suivi des cultures</b><div class="small">Surveillez les feuilles chaque semaine pour repérer vite les maladies et les insectes.</div></div>
+</div>
+
+<div class="page" id="elevage">
+<h1>Élevage</h1>
+<div class="date">Santé, alimentation, eau</div>
+<div class="card"><b>Santé</b><div class="small">Respectez le calendrier de vaccination et appelez un vétérinaire si un animal est abattu.</div></div>
+<div class="card"><b>Alimentation</b><div class="small">Stockez du fourrage avant la saison sèche et donnez un complément si besoin.</div></div>
+<div class="card"><b>Eau</b><div class="small">Donnez de l’eau propre et fraîche chaque jour, surtout en cas de forte chaleur.</div></div>
+<div class="card"><b>Abri</b><div class="small">Gardez l’enclos propre et à l’ombre pour limiter les maladies.</div></div>
+</div>
+
+<div class="page" id="marche">
+<h1>Marché</h1>
+<div class="date">Acheter et vendre</div>
+<div class="card"><b>Mil</b> <span class="tag">Céréales</span><div class="small">Prix : à renseigner</div></div>
+<div class="card"><b>Arachide</b> <span class="tag">Céréales</span><div class="small">Prix : à renseigner</div></div>
+<div class="card"><b>Oignon</b> <span class="tag">Légumes</span><div class="small">Prix : à renseigner</div></div>
+<div class="card"><b>Moutons</b> <span class="tag">Élevage</span><div class="small">Prix : à renseigner</div></div>
+<div class="small">Contact : 76 770 06 31</div>
+</div>
+
+<div class="page" id="conseils">
+<h1>Conseils</h1>
+<div class="filtres" id="filtres"></div>
+<div id="liste"></div>
+</div>
+
+<nav>
+<button class="actif" onclick="aller('accueil',this)"><span>🏠</span>Accueil</button>
+<button onclick="aller('agriculture',this)"><span>🌱</span>Agriculture</button>
+<button onclick="aller('elevage',this)"><span>🐄</span>Élevage</button>
+<button onclick="aller('marche',this)"><span>🧺</span>Marché</button>
+<button onclick="aller('conseils',this)"><span>💡</span>Conseils</button>
+</nav>
+
+<script>
+function aller(id,b){
+ document.querySelectorAll('.page').forEach(function(p){p.classList.remove('actif')});
+ document.getElementById(id).classList.add('actif');
+ document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('actif')});
+ b.classList.add('actif');
+ window.scrollTo(0,0);
+}
+var conseils=[
+{t:"Semis",c:"Choisissez des semences adaptées à votre zone et à la saison."},
+{t:"Semis",c:"Semez après les premières pluies utiles, pas avant."},
+{t:"Arrosage",c:"Arrosez tôt le matin ou en fin de journée pour limiter l’évaporation."},
+{t:"Arrosage",c:"Arrosez au pied des plantes plutôt que sur les feuilles."},
+{t:"Élevage",c:"Donnez de l’eau propre et fraîche au bétail chaque jour."},
+{t:"Élevage",c:"Respectez le calendrier de vaccination de vos animaux."},
+{t:"Saison sèche",c:"Paillez le sol pour garder l’humidité."},
+{t:"Saison sèche",c:"Stockez du fourrage avant la saison sèche."}
+];
+var themes=["Tous","Semis","Arrosage","Élevage","Saison sèche"];
+function afficher(th){
+ var f=document.getElementById("filtres");f.innerHTML="";
+ themes.forEach(function(x){
+  var b=document.createElement("button");b.textContent=x;
+  if(x===th)b.className="actif";
+  b.onclick=function(){afficher(x)};f.appendChild(b);
+ });
+ var l=document.getElementById("liste");l.innerHTML="";
+ conseils.forEach(function(k){
+  if(th==="Tous"||k.t===th){
+   l.innerHTML+='<div class="card"><span class="tag">'+k.t+'</span><div style="margin-top:8px">'+k.c+'</div></div>';
+  }
+ });
+}
+afficher("Tous");
+</script>
+</body>
+  </html>
