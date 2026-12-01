@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1a14">
+<title>AgriHorizon</title>
+<style>
+:root{--bg:#0f1a14;--card:#17261d;--bord:#2c4636;--txt:#f2f7f3;--mut:#b4c7ba;--vert:#5fd37f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px;line-height:1.5}
+header{position:sticky;top:0;background:#0b130e;border-bottom:1px solid var(--bord);padding:12px 16px;z-index:5}
+header b{font-size:20px;color:var(--vert)}
+header span{display:block;font-size:13px;color:var(--mut)}
+main{max-width:640px;margin:auto;padding:16px 16px 100px}
+.page{display:none}
+.page.actif{display:block}
+h1{font-size:24px;margin:8px 0}
+h2{font-size:19px;margin:24px 0 8px}
+h3{font-size:17px;margin:8px 0 4px}
+.card{background:var(--card);border:1px solid var(--bord);border-radius:14px;padding:14px;margin:10px 0}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:#1f4d2b;color:var(--vert);border-radius:10px;padding:2px 10px;font-size:13px}
+.grand{font-size:44px;font-weight:700;color:var(--vert);line-height:1.1}
+label{display:block;font-weight:600;margin-bottom:6px}
+select{width:100%;min-height:48px;font-size:17px;background:var(--card);color:var(--txt);border:2px solid var(--vert);border-radius:12px;padding:0 12px}
+.prev{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.prev div{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:8px 2px;text-align:center;font-size:13px}
+.prev .e{font-size:22px}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.regs button{min-height:56px;background:var(--card);color:var(--txt);border:1px solid var(--bord);border-radius:12px;font-size:15px;text-align:left;padding:8px 12px}
+.regs button b{color:var(--vert)}
+.filtres button{min-height:44px;background:var(--card);color:var(--txt);border:2px solid var(--vert);border-radius:22px;padding:0 16px;margin:4px 4px 4px 0;font-size:15px}
+.filtres button[aria-pressed=true]{background:var(--vert);color:#000;font-weight:700}
+.btn{display:inline-block;min-height:48px;line-height:48px;background:var(--vert);color:#000;font-weight:700;border-radius:12px;padding:0 18px;text-decoration:none;margin:6px 8px 6px 0}
+details.card summary{font-weight:700;font-size:17px;min-height:44px;cursor:pointer}
+details ul{padding-left:20px;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b130e;border-top:1px solid var(--bord);display:flex;z-index:5}
+nav button{flex:1;min-height:60px;background:none;border:none;color:var(--mut);font-size:11px;padding:4px 0}
+nav button span{display:block;font-size:22px}
+nav button[aria-current=page]{color:var(--vert);font-weight:700}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><b>🌿 AgriHorizon</b><span>Conseil et solution agricole</span></header>
+<main>
+
+<section class="page actif" id="accueil" aria-label="Accueil">
+<h1>Bienvenue</h1>
+<label for="region">Choisissez votre région</label>
+<select id="region"></select>
+<div id="statut" class="mut" aria-live="polite">Chargement de la météo…</div>
+<div id="meteo"></div>
+<h2>Prévisions sur 5 jours</h2>
+<div class="prev" id="prev"></div>
+<h2>Toutes les régions</h2>
+<div class="regs" id="regs"></div>
+<h2>Actualités</h2>
+<div class="card"><b>Hausse des prix du mil en fin d’année</b> <span class="tag">Prix</span><div class="mut">Agence de presse · Thiès</div></div>
+<div class="card"><b>Campagne de vaccination du bétail</b> <span class="tag">Élevage</span><div class="mut">Ministère de l’Élevage · Sénégal</div></div>
+</section>
+
+<section class="page" id="cultures" aria-label="Cultures">
+<h1>Agriculture</h1>
+<div class="mut">Calendrier général, à confirmer selon votre zone.</div>
+<div class="card"><h3>Mil, maïs, arachide</h3>Semez en début d’hivernage, après des pluies suffisantes et régulières.</div>
+<div class="card"><h3>Oignon, tomate, chou, piment</h3>Cultures maraîchères de saison sèche : arrosage régulier indispensable.</div>
+<div class="card"><h3>Fertilisation</h3>Apportez du fumier ou du compost avant le semis pour enrichir le sol.</div>
+<div class="card"><h3>Suivi des cultures</h3>Observez les feuilles chaque semaine pour repérer vite maladies et insectes.</div>
+</section>
+
+<section class="page" id="elevage" aria-label="Élevage">
+<h1>Élevage</h1>
+<div class="card"><h3>Santé</h3>Respectez le calendrier de vaccination et appelez un vétérinaire si un animal est abattu.</div>
+<div class="card"><h3>Alimentation</h3>Stockez du fourrage avant la saison sèche et donnez un complément si besoin.</div>
+<div class="card"><h3>Eau</h3>Donnez de l’eau propre et fraîche chaque jour, surtout par forte chaleur.</div>
+<div class="card"><h3>Abri</h3>Gardez l’enclos propre et à l’ombre pour limiter les maladies.</div>
+</section>
+
+<section class="page" id="marche" aria-label="Marché">
+<h1>Marché</h1>
+<div class="mut">Acheter et vendre. Les prix sont à renseigner.</div>
+<div class="card"><b>Mil</b> <span class="tag">Céréales</span><div class="mut">Prix : à renseigner</div></div>
+<div class="card"><b>Arachide</b> <span class="tag">Céréales</span><div class="mut">Prix : à renseigner</div></div>
+<div class="card"><b>Oignon</b> <span class="tag">Légumes</span><div class="mut">Prix : à renseigner</div></div>
+<div class="card"><b>Moutons</b> <span class="tag">Élevage</span><div class="mut">Prix : à renseigner</div></div>
+<a class="btn" href="https://wa.me/221767700631">Écrire sur WhatsApp</a>
+<a class="btn" href="tel:+221767700631">Appeler</a>
+</section>
+
+<section class="page" id="formations" aria-label="Formations">
+<h1>Formations</h1>
+<div class="mut">Appuyez sur une formation pour voir le contenu. Dates et durées à renseigner.</div>
+<div id="listeF"></div>
+<a class="btn" href="https://wa.me/221767700631?text=Bonjour%2C%20je%20souhaite%20m%E2%80%99inscrire%20%C3%A0%20une%20formation%20AgriHorizon.">S’inscrire sur WhatsApp</a>
+<a class="btn" href="tel:+221767700631">Appeler</a>
+</section>
+
+<section class="page" id="conseils" aria-label="Conseils">
+<h1>Conseils</h1>
+<div class="filtres" id="filtres" role="group" aria-label="Filtrer par thème"></div>
+<div id="liste"></div>
+</section>
+
+</main>
+
+<nav aria-label="Menu principal">
+<button data-p="accueil" aria-current="page"><span>🏠</span>Accueil</button>
+<button data-p="cultures"><span>🌱</span>Cultures</button>
+<button data-p="elevage"><span>🐄</span>Élevage</button>
+<button data-p="marche"><span>🧺</span>Marché</button>
+<button data-p="formations"><span>🎓</span>Formations</button>
+<button data-p="conseils"><span>💡</span>Conseils</button>
+</nav>
+
+<script>
+var R=[["Dakar",14.69,-17.44],["Diourbel",14.66,-16.23],["Fatick",14.34,-16.41],["Kaffrine",14.11,-15.55],["Kaolack",14.15,-16.07],["Kédougou",12.56,-12.17],["Kolda",12.88,-14.95],["Louga",15.62,-16.22],["Matam",15.66,-13.26],["Saint-Louis",16.03,-16.49],["Sédhiou",12.71,-15.56],["Tambacounda",13.77,-13.67],["Thiès",14.79,-16.93],["Ziguinchor",12.58,-16.27]];
+var data=null,cur=12;
+
+function wx(c){
+ if(c===0)return["☀️","Ciel dégagé"];
+ if(c<=2)return["🌤️","Peu nuageux"];
+ if(c===3)return["☁️","Couvert"];
+ if(c<=48)return["🌫️","Brumeux"];
+ if(c<=57)return["🌦️","Bruine"];
+ if(c<=67)return["🌧️","Pluie"];
+ if(c<=82)return["🌦️","Averses"];
+ return["⛈️","Orage possible"];
+}
+function jour(s){return new Date(s).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})}
+
+function rendre(){
+ if(!data)return;
+ var d=data[cur],c=d.current,w=wx(c.weather_code),dj=d.daily;
+ var astuce="";
+ if(dj.temperature_2m_max[0]>=35)astuce="Forte chaleur : arrosez tôt le matin et donnez plus d’eau au bétail.";
+ else if(dj.precipitation_probability_max[0]>=60)astuce="Pluie probable : inutile d’arroser aujourd’hui.";
+ else astuce="Bonne journée pour travailler aux champs.";
+ document.getElementById("meteo").innerHTML='<div class="card"><b>'+R[cur][0]+'</b><div class="grand">'+w[0]+' '+Math.round(c.temperature_2m)+'°C</div><div>'+w[1]+'</div><div class="mut">Humidité '+c.relative_humidity_2m+'% · Vent '+Math.round(c.wind_speed_10m)+' km/h · Pluie '+dj.precipitation_probability_max[0]+'%</div><p><b>Conseil du jour :</b> '+astuce+'</p></div>';
+ var p="";
+ for(var i=0;i<dj.time.length;i++){var x=wx(dj.weather_code[i]);
+  p+='<div><div>'+jour(dj.time[i])+'</div><div class="e">'+x[0]+'</div><b>'+Math.round(dj.temperature_2m_max[i])+'°</b><div class="mut">'+Math.round(dj.temperature_2m_min[i])+'°</div></div>';}
+ document.getElementById("prev").innerHTML=p;
+ var g="";
+ R.forEach(function(r,i){g+='<button data-r="'+i+'">'+wx(data[i].current.weather_code)[0]+' '+r[0]+'<br><b>'+Math.round(data[i].current.temperature_2m)+'°C</b></button>';});
+ document.getElementById("regs").innerHTML=g;
+ document.getElementById("region").value=cur;
+}
+
+function charger(){
+ var st=document.getElementById("statut");
+ var u="https://api.open-meteo.com/v1/forecast?latitude="+R.map(function(r){return r[1]}).join(",")+"&longitude="+R.map(function(r){return r[2]}).join(",")+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Africa%2FDakar&forecast_days=5";
+ fetch(u).then(function(r){return r.json()}).then(function(d){
+  data=Array.isArray(d)?d:[d];
+  try{localStorage.setItem("meteo",JSON.stringify(data))}catch(e){}
+  st.textContent="Météo mise à jour.";rendre();
+ }).catch(function(){
+  try{var s=localStorage.getItem("meteo");if(s){data=JSON.parse(s);st.textContent="Pas de connexion : dernière météo enregistrée.";rendre();return}}catch(e){}
+  st.textContent="Météo indisponible : vérifiez votre connexion internet.";
+ });
+}
+
+var sel=document.getElementById("region");
+R.forEach(function(r,i){var o=document.createElement("option");o.value=i;o.textContent=r[0];sel.appendChild(o)});
+sel.value=cur;
+sel.onchange=function(){cur=+sel.value;rendre()};
+document.getElementById("regs").onclick=function(e){var b=e.target.closest("button");if(b){cur=+b.dataset.r;rendre();window.scrollTo(0,0)}};
+
+document.querySelectorAll("nav button").forEach(function(b){
+ b.onclick=function(){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("actif")});
+  document.getElementById(b.dataset.p).classList.add("actif");
+  document.querySelectorAll("nav button").forEach(function(x){x.removeAttribute("aria-current")});
+  b.setAttribute("aria-current","page");
+  window.scrollTo(0,0);
+ };
+});
+
+var F=[
+["🌱","Maraîchage pour débutants",["Préparer les planches de culture","Semer en pépinière et repiquer","Arroser et fertiliser","Organiser les cultures dans l’année"]],
+["♻️","Compost et fertilisation",["Fabriquer un compost","Utiliser fumier et engrais organiques","Reconnaître un sol fatigué"]],
+["💧","Irrigation économe",["Goutte-à-goutte simple avec du matériel local","Paillage du sol","Arroser au bon moment"]],
+["🐛","Protéger les cultures",["Reconnaître insectes et maladies","Méthodes naturelles de protection","Traiter sans danger pour la santé"]],
+["🐄","Santé du bétail",["Reconnaître les signes de maladie","Calendrier de vaccination","Hygiène de l’enclos"]],
+["🌾","Alimentation et fourrage",["Constituer des réserves de fourrage","Préparer une ration équilibrée","Compléments minéraux"]],
+["🌳","Vergers et espaces verts",["Choisir les espèces adaptées","Planter et tailler","Entretenir et protéger les arbres"]],
+["📦","Stockage et conservation",["Sécher les céréales et l’arachide","Lutter contre les insectes de stock","Réduire les pertes après la récolte"]],
+["💰","Gérer et vendre sa production",["Calculer ses coûts","Fixer un prix juste","Trouver des clients","Tenir un cahier de comptes"]]
+];
+document.getElementById("listeF").innerHTML=F.map(function(f){
+ return '<details class="card"><summary>'+f[0]+' '+f[1]+'</summary><ul>'+f[2].map(function(l){return "<li>"+l+"</li>"}).join("")+'</ul><div class="mut">Date et durée : à renseigner</div></details>';
+}).join("");
+
+var C=[
+["Semis","Bien choisir ses semences","Choisissez des semences adaptées à votre zone et à la durée des pluies. Achetez-les auprès de vendeurs de confiance, triez les graines abîmées et rangez-les dans un endroit sec, fermé, à l’abri des rongeurs."],
+["Semis","Semer après de vraies pluies","Attendez des pluies suffisantes et régulières avant de semer : une première pluie isolée peut être suivie d’une pause sèche. Préparez la terre à l’avance et semez en lignes pour faciliter l’entretien du champ."],
+["Semis","Respecter l’écart","Respectez la profondeur et l’écart conseillés pour chaque culture. Des plants trop serrés se disputent l’eau et la lumière. Après la levée, resemez vite les trous pour obtenir un champ régulier."],
+["Arrosage","Arroser au bon moment","Arrosez tôt le matin ou en fin de journée, quand le soleil est moins fort. L’eau pénètre mieux et s’évapore moins. Arrosez au pied des plantes plutôt que sur les feuilles, pour limiter les maladies."],
+["Arrosage","Vérifier avant d’arroser","Vérifiez l’humidité avant d’arroser : enfoncez un doigt dans la terre. Si elle est encore humide, attendez. Un arrosage profond et moins fréquent pousse les racines à descendre et rend les plantes plus solides."],
+["Arrosage","Économiser l’eau","Couvrez le sol avec de la paille ou des feuilles sèches pour garder l’humidité. Récupérez l’eau de pluie dans des fûts et réparez les fuites. Chaque litre économisé compte en saison sèche."],
+["Élevage","Surveiller la santé","Observez vos animaux chaque jour : manque d’appétit, toux ou isolement sont des signes d’alerte. Séparez l’animal malade, respectez le calendrier de vaccination et demandez conseil à un vétérinaire."],
+["Élevage","Bien nourrir","Variez l’alimentation : pâturage, fourrage, paille et compléments minéraux. Adaptez les quantités à l’âge et à l’état de l’animal, et changez de ration progressivement pour éviter les troubles digestifs."],
+["Élevage","Eau et abri","Donnez de l’eau propre et fraîche chaque jour, surtout par forte chaleur. Nettoyez les abreuvoirs, gardez l’enclos propre et prévoyez de l’ombre pour limiter le stress et les maladies."],
+["Saison sèche","Préparer le fourrage","Préparez la saison sèche à l’avance : fauchez et stockez du foin et des fanes d’arachide à l’abri de l’humidité et du feu. Gardez une réserve pour les mois où l’herbe manque."],
+["Saison sèche","Protéger les plants","Protégez les jeunes plants du soleil et du vent avec de l’ombre légère et des haies. Paillez le sol, désherbez souvent et choisissez des cultures résistantes à la chaleur."],
+["Saison sèche","Entretenir les points d’eau","Nettoyez et réparez vos puits, bassins et réservoirs avant la sécheresse. Prévoyez de l’eau en réserve pour le bétail et partagez les points d’eau avec votre communauté pour éviter les conflits."]
+];
+var T=["Tous","Semis","Arrosage","Élevage","Saison sèche"];
+function afficher(th){
+ var f=document.getElementById("filtres");f.innerHTML="";
+ T.forEach(function(x){
+  var b=document.createElement("button");b.textContent=x;
+  b.setAttribute("aria-pressed",x===th);
+  b.onclick=function(){afficher(x)};f.appendChild(b);
+ });
+ document.getElementById("liste").innerHTML=C.filter(function(k){return th==="Tous"||k[0]===th}).map(function(k){
+  return '<div class="card"><span class="tag">'+k[0]+'</span><h3>'+k[1]+'</h3><div>'+k[2]+'</div></div>';
+ }).join("");
+}
+afficher("Tous");
+charger();
+</script>
+</body>
+  </html>
